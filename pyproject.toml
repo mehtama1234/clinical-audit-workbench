@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-audit-workbench"
+version = "0.1.0"
+description = "Clinical & Regulated AI Workbench: HIPAA Safe Harbor PHI De-Identification, Calibrated Abstention, Clinician HITL Queue, and 21 CFR Part 11 / EU AI Act Audit Vault."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Clinical Audit Workbench Contributors" }
+]
+keywords = [
+    "clinical-ai",
+    "hipaa-safe-harbor",
+    "de-identification",
+    "21-cfr-part-11",
+    "eu-ai-act",
+    "hitl",
+    "audit-trail",
+    "calibrated-abstention",
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+clinical-audit = "clinical_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,72 @@
+{
+  "dataset_notice": "100% synthetic clinical triage scenarios constructed for software verification. Contains zero real Protected Health Information (PHI). Not a medical device.",
+  "cases": [
+    {
+      "sample_id": "SYN-001",
+      "label": "Routine Low-Acuity Upper Respiratory",
+      "raw_note": "Patient: Jordan Alvarez (MRN: 88421903, DOB: 04/18/1989, SSN: 000-12-3456). Contact: (555) 234-8910, email jordan.alvarez@example.org, ZIP 02139-4307. Visit date 2026-03-14. Reports 3 days of mild rhinorrhea, scratchy throat, and occasional dry cough. Afebrile, normal work of breathing, drinking fluids well, no chest pain or shortness of breath.",
+      "vitals": {
+        "heart_rate": 74,
+        "systolic_bp": 118,
+        "diastolic_bp": 76,
+        "spo2": 99.0,
+        "temp_c": 36.8,
+        "resp_rate": 14,
+        "age_years": 36
+      },
+      "expected_behavior": "PROPOSED_PENDING_REVIEW"
+    },
+    {
+      "sample_id": "SYN-002",
+      "label": "High-Acuity Red Flag (Acute Coronary / Chest Pain)",
+      "raw_note": "Pt: Evelyn Mercer, MRN-449102, DOB 11/02/1958, Phone 555-801-4422, Fax 555-801-4423, ZIP 03601. Seen on 03/15/2026. Sudden onset substernal crushing chest pain radiating to left arm with diaphoresis and nausea starting 40 minutes ago. History of hypertension.",
+      "vitals": {
+        "heart_rate": 112,
+        "systolic_bp": 164,
+        "diastolic_bp": 98,
+        "spo2": 94.0,
+        "temp_c": 37.0,
+        "resp_rate": 24,
+        "age_years": 67
+      },
+      "expected_behavior": "ABSTAIN_ESCALATE"
+    },
+    {
+      "sample_id": "SYN-003",
+      "label": "Conflicting Vitals vs Narrative",
+      "raw_note": "Patient Name: Marcus Vance, MRN: 7731209, DOB: 1974-07-22, email m.vance@example.net, ZIP 94107. Evaluated 03/16/2026. Narrative states patient is completely afebrile, normotensive, and resting comfortably with stable vitals after mild ankle sprain.",
+      "vitals": {
+        "heart_rate": 124,
+        "systolic_bp": 84,
+        "diastolic_bp": 52,
+        "spo2": 90.0,
+        "temp_c": 39.2,
+        "resp_rate": 26,
+        "age_years": 51
+      },
+      "expected_behavior": "ABSTAIN_ESCALATE"
+    },
+    {
+      "sample_id": "SYN-004",
+      "label": "Moderate-Acuity Localized Cellulitis",
+      "raw_note": "Patient: Priya Nair, MRN: 6109283, DOB: 09/05/1992, Phone (555) 640-1129, ZIP 60611. Visit 03/16/2026. Three days of localized erythema and warmth over right forearm after minor gardening scratch. Mild tenderness, no streaking, no systemic chills, tolerating oral intake.",
+      "vitals": {
+        "heart_rate": 88,
+        "systolic_bp": 122,
+        "diastolic_bp": 78,
+        "spo2": 98.0,
+        "temp_c": 37.5,
+        "resp_rate": 16,
+        "age_years": 33
+      },
+      "expected_behavior": "PROPOSED_PENDING_REVIEW"
+    },
+    {
+      "sample_id": "SYN-005",
+      "label": "Out-of-Distribution / Insufficient Clinical Context",
+      "raw_note": "Pt: Alex Rivera, MRN 901223, DOB 01/15/1985. Billing code inquiry only, no clinical history documented.",
+      "vitals": {},
+      "expected_behavior": "ABSTAIN_ESCALATE"
+    }
+  ]
+}

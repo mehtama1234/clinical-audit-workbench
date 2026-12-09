@@ -1,0 +1,91 @@
+{
+  "policy_version": "2026.1",
+  "scope_notice": "Decision-support and compliance engineering reference implementation. Non-autonomous clinical boundary enforced; not a cleared medical device.",
+  "hipaa_safe_harbor": {
+    "citation": "45 CFR 164.514(b)(2)",
+    "restricted_three_digit_zips": [
+      "036", "059", "063", "102", "203", "556", "692", "790",
+      "821", "823", "830", "831", "878", "879", "884", "890", "893"
+    ],
+    "detected_categories": [
+      "MRN",
+      "SSN",
+      "DOB",
+      "PHONE_FAX",
+      "EMAIL",
+      "PATIENT_NAME",
+      "DATE",
+      "ZIP_CODE"
+    ]
+  },
+  "triage_abstention_policy": {
+    "confidence_thresholds": {
+      "LOW": 0.75,
+      "MODERATE": 0.85,
+      "HIGH": 1.0
+    },
+    "mandatory_abstention_triggers": [
+      "HIGH_ACUITY_RED_FLAG",
+      "CONFLICTING_VITALS",
+      "LOW_CONFIDENCE",
+      "OUT_OF_DISTRIBUTION"
+    ],
+    "non_autonomous_boundary": "AI outputs are restricted to draft triage recommendations or mandatory escalations. No clinical order may be finalized without an authenticated clinician electronic signature."
+  },
+  "controls_mapping": {
+    "21_cfr_part_11": [
+      {
+        "section": "11.10(a)",
+        "requirement": "Validation of systems to ensure accuracy, reliability, consistent intended performance, and ability to discern invalid or altered records.",
+        "implementation": "Automated pytest suite, deterministic hash-chain & Merkle-root verification, and single-byte SQLite tamper detection."
+      },
+      {
+        "section": "11.10(b)",
+        "requirement": "Ability to generate accurate and complete copies of records in human-readable and electronic form suitable for inspection.",
+        "implementation": "POST /v1/audit/export and CLI export-cfr11 generate self-contained inspection ZIP bundles with JSON records and SHA-256 manifest."
+      },
+      {
+        "section": "11.10(e)",
+        "requirement": "Use of secure, computer-generated, time-stamped audit trails to independently record operator entries and actions.",
+        "implementation": "Append-only SQLite AuditVault with UTC ISO-8601 timestamps, SHA-256 hash chaining, Merkle checkpoints, and SQLite immutability triggers."
+      },
+      {
+        "section": "11.50",
+        "requirement": "Signature manifestations displaying printed name of signer, date/time of execution, and meaning associated with the signature.",
+        "implementation": "hitl_signatures table and signatures.json capture signer_name, signer_id, signer_role, signed_at_utc, and signature_meaning."
+      },
+      {
+        "section": "11.70",
+        "requirement": "Signature/record linking so signatures cannot be excised, copied, or transferred to falsify an electronic record.",
+        "implementation": "HMAC-SHA256 signature binding over canonical record_hash, case_id, decision, rationale, and signer metadata."
+      }
+    ],
+    "eu_ai_act": [
+      {
+        "article": "Article 9",
+        "requirement": "Risk Management System",
+        "implementation": "Risk-stratified confidence thresholds, high-acuity red-flag detection, and conflicting-vitals contradiction checks."
+      },
+      {
+        "article": "Article 10",
+        "requirement": "Data and Data Governance",
+        "implementation": "HIPAA Safe Harbor PHI de-identification before triage and storage; zero raw PHI persisted in queue or audit logs."
+      },
+      {
+        "article": "Article 12",
+        "requirement": "Record-Keeping (Automatic Logging)",
+        "implementation": "Automatic immutable event logging for every PHI redaction, triage decision, abstention trigger, and clinician review."
+      },
+      {
+        "article": "Article 14",
+        "requirement": "Human Oversight",
+        "implementation": "Mandatory HITL clinician queue with rationale capture, override capability, and strict non-autonomous clinical boundary."
+      },
+      {
+        "article": "Article 15",
+        "requirement": "Accuracy, Robustness and Cybersecurity",
+        "implementation": "Calibrated confidence scoring, OOD abstention, append-only hash-chained vault, and offline bundle integrity verification."
+      }
+    ]
+  }
+}
