@@ -1,5 +1,9 @@
 # Clinical Audit Workbench
 
+[![CI](https://github.com/mehtama1234/clinical-audit-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/mehtama1234/clinical-audit-workbench/actions/workflows/ci.yml)
+
+[Portfolio Hub](https://mehtama1234.github.io/ai-engineering-portfolio/) · [Flagship Showcase](https://mehtama1234.github.io/ai-engineering-portfolio/flagships.html) · [12-Slide Deck](https://mehtama1234.github.io/ai-engineering-portfolio/deck.html) · [1-Page Brief](https://mehtama1234.github.io/ai-engineering-portfolio/one-pager.html) · [Live Production Mesh](https://github.com/mehtama1234/ai-platform-mesh)
+
 Regulated Clinical AI workbench implementing **HIPAA Safe Harbor PHI De-Identification**, **Calibrated Clinical Triage & Mandatory Abstention**, a durable **SQLite Clinician Human-in-the-Loop (HITL) Review Queue** with **21 CFR Part 11 electronic signature manifestations**, and an **immutable SQLite Hash-Chained + Merkle-Root Audit Vault** with **21 CFR Part 11 & EU AI Act** inspection ZIP export and offline tamper verification.
 
 > **Scope & Synthetic-Data Notice**
