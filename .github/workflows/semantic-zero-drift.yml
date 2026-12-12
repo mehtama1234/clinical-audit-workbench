@@ -1,0 +1,24 @@
+name: Semantic Zero-Drift Gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "okf/**"
+      - "ossie/**"
+      - ".github/workflows/semantic-zero-drift.yml"
+  pull_request:
+    paths:
+      - "okf/**"
+      - "ossie/**"
+
+jobs:
+  okf-ossie-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify OKF <-> Apache Ossie SHA-256 Attestations
+        uses: mehtama1234/semantic-trust-plane@main
+        with:
+          repo-root: "."
+          run-eval: "false"
