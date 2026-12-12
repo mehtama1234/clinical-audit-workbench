@@ -1,0 +1,26 @@
+version: "1.0"
+standard: "apache-ossie"
+model: "clinical_cohort_kpis"
+domain: "clinical"
+owner: "chief-medical-safety-officer@hospital.local"
+base_table: "fact_clinical_triage"
+freshness_column: "updated_at"
+
+dimensions:
+  acuity_level:
+    sql: "fact_clinical_triage.acuity_level"
+    type: "string"
+  org_id:
+    sql: "fact_clinical_triage.org_id"
+    type: "string"
+    rls_key: true
+
+default_filters:
+  - name: "hipaa_deidentified_only"
+    sql: "fact_clinical_triage.phi_redacted = 1"
+
+metrics:
+  clinician_escalation_rate_pct:
+    description: "Percentage of synthetic clinical triage cases escalated for mandatory clinician e-signature."
+    sql: "ROUND(100.0 * SUM(CASE WHEN fact_clinical_triage.escalated = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2)"
+    unit: "PERCENT"
