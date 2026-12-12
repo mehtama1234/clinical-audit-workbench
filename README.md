@@ -47,6 +47,7 @@ uv run clinical-audit serve --host 127.0.0.1 --port 8000
 - `clinical-audit export-cfr11 --db PATH --out BUNDLE.zip` — Exports a 21 CFR Part 11 & EU AI Act inspection ZIP bundle.
 - `clinical-audit verify-bundle --bundle BUNDLE.zip [--signing-secret KEY]` — Offline verification of ZIP manifest checksums, hash chain, Merkle root, and electronic signature HMAC bindings.
 - `clinical-audit serve [--host 127.0.0.1] [--port 8000] [--db clinical_audit.db]` — Serves the FastAPI API and zero-CDN HITL workbench UI.
+- Review UI at `/ui/` (self-hosted fonts, no CDN): a scale model of the pipeline, how it works, evidence with file:line sources, a live clinician queue wired to `GET /v1/queue`, `POST /v1/queue/{case_id}/sign` and `GET /v1/audit/verify`, and a 5-slide deck. Synthetic data only; the escalation-rate KPI is shown as a ghost because no endpoint serves it.
 
 ---
 
