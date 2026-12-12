@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck · Clinical Audit Workbench</title>
+<meta name="description" content="Five slides at 16:9.">
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="cw.css">
+</head>
+<body data-page="deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">CLINICAL AUDIT&nbsp;<b>WORKBENCH</b></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Main"><ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Workbench</a></li><li><a href="deck.html" aria-current="page">Deck</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="deck-shell" aria-roledescription="carousel" aria-label="Five-slide deck"><div class="rotor">
+ <div class="stage-box"><div class="frame"><div class="stage">
+  <section class="slide dkS" data-title="Triage that never decides alone" aria-roledescription="slide" aria-label="1 of 5">
+   <p class="eyebrow">Clinical Audit Workbench · 01</p>
+   <h2>Triage that drafts, <em>never decides alone.</em></h2>
+   <div class="art" style="padding:16px 24px"><div id="deckModel" style="width:1060px"></div></div>
+   <p class="cap">FIG. 1 — The pipeline as a scale model. Rust: the abstention gate (triage.py:22-25).</p>
+   <div class="stb" data-stb="CAW-D1"></div>
+  </section>
+  <section class="slide ltS" data-title="The boundary" aria-roledescription="slide" aria-label="2 of 5">
+   <p class="eyebrow">The boundary · 02</p>
+   <h2>No order is final <em>without a signature.</em></h2>
+   <p class="big">Every triage result is built with <span class="mono">autonomous_order_finalized = False</span> and <span class="mono">requires_clinician_signoff = True</span>.</p>
+   <p class="cap">Source: triage.py:136-137, 341-342 · README.md:10</p>
+   <div class="stb" data-stb="CAW-D2"></div>
+  </section>
+  <section class="slide dkS" data-title="The demo run" aria-roledescription="slide" aria-label="3 of 5">
+   <p class="eyebrow">The demo run · 03</p>
+   <h2>Five synthetic cases, <em>three abstained.</em></h2>
+   <div class="row"><div class="stat"><b>5</b><span>cases</span></div><div class="stat"><b>3</b><span>abstained</span></div><div class="stat"><b>30</b><span>PHI redactions</span></div><div class="stat"><b>21</b><span>tests pass</span></div></div>
+   <p class="cap">Source: README.md:57, 65, 69-73 · counts reproduced on rerun</p>
+   <div class="stb" data-stb="CAW-D3"></div>
+  </section>
+  <section class="slide ltS" data-title="The vault" aria-roledescription="slide" aria-label="4 of 5">
+   <p class="eyebrow">The vault · 04</p>
+   <h2>Fifteen events, <em>chained and checkable.</em></h2>
+   <p class="big">SHA-256 chain from GENESIS, 5 Merkle checkpoints, UPDATE and DELETE blocked by triggers, and a 4-file ZIP that verifies offline.</p>
+   <p class="cap">Source: README.md:84-85 · vault.py:20, 235-246, 433-436</p>
+   <div class="stb" data-stb="CAW-D4"></div>
+  </section>
+  <section class="slide dkS" data-title="What is not proven" aria-roledescription="slide" aria-label="5 of 5">
+   <p class="eyebrow">What is not proven · 05</p>
+   <h2>Three gaps, <em>stated plainly.</em></h2>
+   <ul class="big">
+    <li>Not a cleared or approved medical device (README.md:10).</li>
+    <li>The escalation-rate KPI has no code behind it: <span class="mono">fact_clinical_triage</span> exists only in YAML.</li>
+    <li>README hashes do not reproduce: a rerun gives new values (README.md:86-92).</li>
+   </ul>
+   <p class="cap">— unknowns stay hatched until a source exists</p>
+   <div class="stb" data-stb="CAW-D5"></div>
+  </section>
+ </div></div></div>
+ <section class="deck-text" aria-labelledby="dt-h"><div class="wrap"><h2 class="eyebrow" id="dt-h">Slide text</h2><ol id="dtext"></ol></div></section>
+ <div class="deck-bar">
+  <button class="cta" id="dprev" type="button">Previous</button>
+  <div class="dots" role="group" aria-label="Go to slide"></div>
+  <button class="cta" id="dnext" type="button">Next</button>
+  <button class="cta" id="dfull" type="button" aria-pressed="false">Full screen</button>
+  <span class="mono" id="dcount" aria-hidden="true">1 / 5</span>
+  <span class="kbd-hint">← → keys</span>
+  <span class="vh" id="dlive" aria-live="polite"></span>
+ </div>
+</div></div>
+
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div><p class="eyebrow" style="color:#e3b98f">Clinical Audit Workbench · prototype v2</p>
+    <p style="margin:8px 0 0;max-width:56ch">Built only from the repository's own text and numbers. Every record shown is synthetic. Not a cleared or approved medical device (README.md:10).</p></div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Workbench</a></li><li><a href="deck.html" aria-current="page">Deck</a></li></ul></nav>
+  </div>
+</footer>
+<div class="proto-tag" aria-hidden="true">prototype · v2</div>
+<script src="kit/s2s-kit.js"></script>
+<script src="live.js"></script>
+<script src="cw.js"></script>
+
+</body>
+</html>

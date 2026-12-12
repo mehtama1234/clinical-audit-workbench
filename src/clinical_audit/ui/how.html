@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · Clinical Audit Workbench</title>
+<meta name="description" content="The five stations and the review state machine.">
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="cw.css">
+</head>
+<body data-page="how">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">CLINICAL AUDIT&nbsp;<b>WORKBENCH</b></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Main"><ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="how.html" aria-current="page">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Workbench</a></li><li><a href="deck.html">Deck</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="dk sec" style="padding:48px 0">
+ <div class="wrap"><p class="eyebrow">How it works</p><h1>Five stations, <em>one signature each.</em></h1>
+ <p class="lead">Each station maps to one module in <code style="background:#4a3b31;color:#fbf8f2">src/clinical_audit/</code>. No station can finalize an order: every triage result carries <code style="background:#4a3b31;color:#fbf8f2">autonomous_order_finalized = False</code> (triage.py:136-137).</p></div>
+</section>
+<section class="sec">
+ <div class="wrap grid g2" style="align-items:start">
+  <ol class="steps" aria-label="Pipeline stations"><li class="step"><div class="pic" data-block='{"a": 80, "b": 80, "h": 30}'></div><div><h3>1 · Intake</h3><p>A synthetic note and its vitals arrive at <code>POST /v1/triage</code>.</p><p class="src">README.md:22 · api.py:584</p></div></li><li class="step"><div class="pic" data-block='{"a": 80, "b": 80, "h": 54}'></div><div><h3>2 · PHI redactor</h3><p>Detects and redacts 8 categories under HIPAA Safe Harbor, truncating the 17 restricted 3-digit ZIP prefixes. Receipts carry SHA-256 digests and zero raw PHI.</p><p class="src">README.md:18 · phi.py:21-42</p></div></li><li class="step focus"><div class="pic" data-block='{"a": 80, "b": 80, "h": 22, "focus": true}'></div><div><h3>3 · Abstention gate</h3><p>Temperature-scaled confidence (T = 1.25) must clear LOW ≥ 0.75 or MODERATE ≥ 0.85. HIGH and INDETERMINATE always escalate. Red flags, vitals contradictions and out-of-distribution inputs force abstention.</p><p class="src">triage.py:22-25 · triage.py:150</p></div></li><li class="step"><div class="pic" data-block='{"a": 80, "b": 80, "h": 24}'></div><div><h3>4 · Clinician sign-off</h3><p>Every case waits in a durable queue. A clinician approves, overrides or escalates, with a rationale of at least 10 characters and a 21 CFR Part 11 signature bound by HMAC-SHA256.</p><p class="src">hitl.py:38-43 · hitl.py:347</p></div></li><li class="step"><div class="pic" data-block='{"a": 80, "b": 80, "h": 100, "tone": "esp", "sz": 5}'></div><div><h3>5 · Hash-chained vault</h3><p>Events chain by SHA-256 from GENESIS; SQLite triggers block UPDATE and DELETE; Merkle checkpoints and a 4-file ZIP bundle allow offline verification.</p><p class="src">vault.py:20 · vault.py:235-246 · vault.py:433-436</p></div></li></ol>
+  <div class="grid" style="gap:24px">
+  <figure class="sheet fig">
+<svg class="diag" viewBox="0 0 760 300" role="img" aria-label="Review state machine. PENDING goes to APPROVED, OVERRIDDEN or ESCALATED. ESCALATED goes to APPROVED or OVERRIDDEN. APPROVED and OVERRIDDEN are terminal.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#211a16"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9b4019"/></marker></defs>
+<g font-family="'JetBrains Mono',monospace" font-size="17" font-weight="500" text-anchor="middle">
+<rect x="20" y="126" width="150" height="48" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="95" y="156">PENDING</text>
+<rect x="560" y="30" width="180" height="48" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="650" y="60">APPROVED</text>
+<rect x="560" y="222" width="180" height="48" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="650" y="252">OVERRIDDEN</text>
+<rect x="290" y="126" width="170" height="48" rx="6" fill="#fbf8f2" stroke="#9b4019" stroke-width="2"/><rect x="290" y="126" width="170" height="48" rx="6" fill="rgba(155,64,25,.12)"/><text x="375" y="156" fill="#9b4019">ESCALATED</text>
+</g>
+<g fill="none" stroke-width="1.5">
+<path d="M170 150H286" stroke="#211a16" marker-end="url(#ar)"/>
+<path d="M140 126C200 54 420 54 556 54" stroke="#211a16" marker-end="url(#ar)"/>
+<path d="M140 174C200 246 420 246 556 246" stroke="#211a16" marker-end="url(#ar)"/>
+<path d="M460 140L558 70" stroke="#9b4019" marker-end="url(#arr)"/>
+<path d="M460 160L558 232" stroke="#9b4019" marker-end="url(#arr)"/>
+</g>
+<g font-family="'Inter Tight',sans-serif" font-size="16" fill="#54493f">
+<text x="300" y="40">terminal →</text><text x="300" y="282">terminal →</text></g>
+</svg>
+<div class="figfoot"><div class="tb" data-tb="CAW-02 STATES" data-rev="A" data-scale="NTS" data-status="PROTOTYPE"></div>
+<figcaption class="cap">FIG. 2 — Review queue transitions as coded. Rust: ESCALATED, the only state with a second sign-off (hitl.py:38-43).</figcaption></div>
+</figure>
+  <div class="notice ghostbox"><div><p class="eyebrow">Unknown · ghost</p><p style="margin:6px 0 0"><b>—</b> Escalation-rate KPI. The metric is declared in <code>ossie/clinical_cohort_kpis.yaml:23-26</code> over a table <code>fact_clinical_triage</code> (line 6), but no file in <code>src/</code>, <code>tests/</code> or CI creates or reads that table.</p></div></div>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div><p class="eyebrow" style="color:#e3b98f">Clinical Audit Workbench · prototype v2</p>
+    <p style="margin:8px 0 0;max-width:56ch">Built only from the repository's own text and numbers. Every record shown is synthetic. Not a cleared or approved medical device (README.md:10).</p></div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="how.html" aria-current="page">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Workbench</a></li><li><a href="deck.html">Deck</a></li></ul></nav>
+  </div>
+</footer>
+<div class="proto-tag" aria-hidden="true">prototype · v2</div>
+<script src="kit/s2s-kit.js"></script>
+<script src="live.js"></script>
+<script src="cw.js"></script>
+<script>document.querySelectorAll('[data-block]').forEach(function(e){e.innerHTML=S2S.svg('block',JSON.parse(e.dataset.block));});</script>
+</body>
+</html>
