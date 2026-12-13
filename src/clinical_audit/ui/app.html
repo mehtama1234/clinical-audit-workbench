@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench · Clinical Audit Workbench</title>
+<meta name="description" content="Clinician review queue in empty, loading, error and populated states.">
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="cw.css">
+</head>
+<body data-page="app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">CLINICAL AUDIT&nbsp;<b>WORKBENCH</b></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Main"><ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html" aria-current="page">Workbench</a></li><li><a href="deck.html">Deck</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" style="padding-top:32px">
+ <div class="wrap">
+  <p class="eyebrow">Workbench · clinician review</p>
+  <h1 style="font-size:clamp(30px,3.4vw,44px)">Review queue, <em>signed by a person.</em></h1>
+  <div class="app-top">
+   <p class="cap" style="max-width:60ch">Mirrors the queue and sign-off panels of the repo's own UI (api.py:325-446). All records are synthetic. <span class="synth">synthetic</span></p>
+   <div class="seg" role="group" aria-label="Preview screen state">
+    <button type="button" data-state="empty" aria-pressed="false">Empty</button><button type="button" data-state="loading" aria-pressed="false">Loading</button><button type="button" data-state="error" aria-pressed="false">Error</button><button type="button" data-state="populated" aria-pressed="true">Populated</button>
+   </div>
+  </div>
+  <div class="app-grid">
+   <div class="panel"><h2>Queue</h2><p class="sub" id="qsub">GET /v1/queue · 5 cases from the demo receipt</p><div id="qbox"></div></div>
+   <div class="panel" id="side"><h2>Sign-off</h2><p class="sub">POST /v1/queue/{case_id}/sign</p><div id="signbox"></div><div id="signmsg" role="status" aria-live="polite"></div>
+    <div style="margin-top:24px;border-top:1px solid #dccfba;padding-top:16px"><p class="eyebrow">Audit vault · last demo run</p>
+     <div class="vstat" id="vstat"><div><b>15</b><span>events · README:86</span></div><div><b>5</b><span>checkpoints · README:87</span></div><div><b>ok</b><span>sqlite integrity · README:90</span></div></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div><p class="eyebrow" style="color:#e3b98f">Clinical Audit Workbench · prototype v2</p>
+    <p style="margin:8px 0 0;max-width:56ch">Built only from the repository's own text and numbers. Every record shown is synthetic. Not a cleared or approved medical device (README.md:10).</p></div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html" aria-current="page">Workbench</a></li><li><a href="deck.html">Deck</a></li></ul></nav>
+  </div>
+</footer>
+<div class="proto-tag" aria-hidden="true">prototype · v2</div>
+<script src="kit/s2s-kit.js"></script>
+<script src="live.js"></script>
+<script src="cw.js"></script>
+
+</body>
+</html>
