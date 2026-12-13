@@ -102,7 +102,7 @@
   }
 
   var SP = 140, FP = 80;
-  /* mode: 'abstain' | 'propose'. Content from README.md:69-73 and the code paths cited on the evidence page. */
+  /* mode: 'abstain' | 'propose'. Content from README.md:71-75 and the code paths cited on the evidence page. */
   function model(o) {
     o = o || {}; var mode = o.mode || 'abstain', m = M(100, 160), p = m.p, X = function (k) { return k * SP; };
     var abst = mode === 'abstain';
@@ -174,8 +174,8 @@
   function homePage() {
     var sheet = $('#fig1'), desk = $('.model-desk', sheet), phone = $('.model-phone', sheet), btn = $('#routeBtn'), panel = $('#routePanel'), mode = 'abstain';
     var TXT = {
-      abstain: '<b>Abstain route · 3 of 5 cases.</b> SYN-002 and SYN-003 (HIGH) and SYN-005 (INDETERMINATE) were escalated to a clinician. README.md:70-73',
-      propose: '<b>Propose route · 2 of 5 cases.</b> SYN-001 (LOW) and SYN-004 (MODERATE) were proposed, pending clinician review. README.md:69,72'
+      abstain: '<b>Abstain route · 3 of 5 cases.</b> SYN-002 and SYN-003 (HIGH) and SYN-005 (INDETERMINATE) were escalated to a clinician. README.md:72-75',
+      propose: '<b>Propose route · 2 of 5 cases.</b> SYN-001 (LOW) and SYN-004 (MODERATE) were proposed, pending clinician review. README.md:71,74'
     };
     function draw(animate) {
       var a = model({ mode: mode }), b = model({ mode: mode, crop: true, fullW: a.W });
@@ -243,7 +243,7 @@
     }
     function table() {
       box.innerHTML = '<div class="tbl-wrap q"><table id="qtable"><caption class="vh">Review queue, synthetic cases</caption><thead><tr><th scope="col">Case</th><th scope="col">Acuity</th><th scope="col">AI decision</th><th scope="col">Conf.</th><th scope="col">PHI red.</th><th scope="col">HITL status</th></tr></thead><tbody>' +
-        CASES.map(function (c) { return '<tr data-id="' + c.id + '"' + (sel === c.id ? ' class="sel"' : '') + '><td><button class="rowbtn" type="button" aria-pressed="' + (sel === c.id) + '">' + c.id + '</button></td><td>' + c.acuity + '</td><td><span class="pill' + (c.dec === 'ABSTAIN_ESCALATE' ? ' esc' : '') + '">' + c.dec + '</span></td><td class="mono">' + c.conf + '</td><td class="mono">' + c.red + '</td><td><span class="pill">' + c.st + '</span></td></tr>'; }).join('') + '</tbody></table></div><p class="cap" style="margin-top:8px">' + (LIVE ? 'Live rows from this server\'s database · synthetic data only (README.md:10).' : 'Rows from the measured demo run, README.md:69-73 · all records synthetic.') + '</p>';
+        CASES.map(function (c) { return '<tr data-id="' + c.id + '"' + (sel === c.id ? ' class="sel"' : '') + '><td><button class="rowbtn" type="button" aria-pressed="' + (sel === c.id) + '">' + c.id + '</button></td><td>' + c.acuity + '</td><td><span class="pill' + (c.dec === 'ABSTAIN_ESCALATE' ? ' esc' : '') + '">' + c.dec + '</span></td><td class="mono">' + c.conf + '</td><td class="mono">' + c.red + '</td><td><span class="pill">' + c.st + '</span></td></tr>'; }).join('') + '</tbody></table></div><p class="cap" style="margin-top:8px">' + (LIVE ? 'Live rows from this server\'s database · synthetic data only (README.md:10).' : 'Rows from the measured demo run, README.md:71-75 · all records synthetic.') + '</p>';
       $$('#qtable .rowbtn').forEach(function (b) { b.addEventListener('click', function () { sel = b.closest('tr').dataset.id; table(); form(); var nb = $('#qtable tr[data-id="' + sel + '"] .rowbtn'); if (nb) nb.focus(); }); });
     }
     function form() {
