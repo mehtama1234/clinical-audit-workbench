@@ -10,6 +10,7 @@ from typing import Any, Literal
 
 from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from clinical_audit.hitl import ClinicianReviewQueue
@@ -88,6 +89,9 @@ class GovernanceComplianceCertifyRequest(BaseModel):
     frameworks: list[str] | None = None
     run_eval: bool = False
     include_tee: bool = False
+
+
+_S2S_UI_DIR = Path(__file__).resolve().parent / "ui"
 
 
 _WORKBENCH_HTML = """<!DOCTYPE html>
@@ -622,6 +626,11 @@ def create_app(
     @app.get("/", response_class=HTMLResponse)
     def workbench_ui() -> HTMLResponse:
         return HTMLResponse(content=_WORKBENCH_HTML)
+
+    # Sense-to-Silicon review UI: static pages whose workbench screen calls the
+    # /v1/queue, /v1/queue/{case_id}/sign and /v1/audit/verify endpoints above.
+    if _S2S_UI_DIR.is_dir():
+        app.mount("/ui", StaticFiles(directory=_S2S_UI_DIR, html=True), name="s2s-ui")
 
     @app.post("/v1/triage")
     def run_triage(req: TriageRequest) -> dict[str, Any]:

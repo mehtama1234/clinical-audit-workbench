@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical Audit Workbench</title>
+<meta name="description" content="A 2.5D scale model of a clinical triage pipeline that abstains and asks a clinician to sign.">
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="cw.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">CLINICAL AUDIT&nbsp;<b>WORKBENCH</b></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Main"><ul class="nav" id="nav"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Workbench</a></li><li><a href="deck.html">Deck</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="dk hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="eyebrow">Regulated clinical AI · reference implementation</p>
+   <h1>Triage that drafts, <em>never decides alone.</em></h1>
+   <p class="lead">Notes are de-identified before anything is stored, the triage engine abstains on high acuity, a clinician signs every case, and each event is hash-chained into a vault you can verify offline.</p>
+   <ul class="facts">
+    <li><b>3 of 5</b><span>abstained<br>README:72-75</span></li>
+    <li><b>30</b><span>PHI redactions<br>README:67</span></li>
+    <li><b>24</b><span>tests pass<br>README:58</span></li>
+   </ul>
+   <div class="acts"><a class="cta" href="app.html">Open the workbench</a><a class="cta ghost" href="evidence.html">See the evidence</a></div>
+  </div>
+  <figure class="sheet fig" id="fig1">
+<div class="model-desk"></div>
+<div class="model-phone"></div>
+<ol class="parts model-phone-legend" aria-label="Parts">
+ <li><span class="n">1</span>Intake · 5 synthetic notes</li><li><span class="n">2</span>PHI redactor · 30 redactions</li>
+ <li class="focus"><span class="n">3</span>Abstention gate · triage.py:22-25</li><li><span class="n">4</span>Clinician sign-off · 5 e-signatures</li>
+ <li><span class="n">5</span>Hash-chained vault · 15 events, 5 checkpoints</li><li><span class="n">—</span>KPI feed · ghost, no code reads ossie/clinical_cohort_kpis.yaml</li>
+</ol>
+<div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:12px">
+ <button class="toggle" id="routeBtn" type="button" aria-pressed="true" aria-controls="routePanel">[ route : abstain ]</button>
+ <p class="route-panel" id="routePanel" aria-live="polite" style="flex:1 1 260px;margin:0"></p>
+</div>
+<div class="figfoot"><div class="tb" data-tb="CAW-01 MODEL" data-rev="A" data-scale="NTS" data-status="PROTOTYPE"></div>
+<figcaption class="cap">FIG. 1 — The pipeline as a scale model, note to vault. Rust: the mandatory abstention gate (triage.py:22-25).</figcaption></div>
+</figure>
+ </div>
+</section>
+
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div><p class="eyebrow" style="color:#e3b98f">Clinical Audit Workbench · prototype v2</p>
+    <p style="margin:8px 0 0;max-width:56ch">Built only from the repository's own text and numbers. Every record shown is synthetic. Not a cleared or approved medical device (README.md:10).</p></div>
+    <nav aria-label="Footer"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Workbench</a></li><li><a href="deck.html">Deck</a></li></ul></nav>
+  </div>
+</footer>
+<div class="proto-tag" aria-hidden="true">prototype · v2</div>
+<script src="kit/s2s-kit.js"></script>
+<script src="live.js"></script>
+<script src="cw.js"></script>
+
+</body>
+</html>

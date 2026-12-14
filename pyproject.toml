@@ -40,6 +40,9 @@ clinical-audit = "clinical_audit.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+clinical_audit = ["ui/*.html", "ui/*.css", "ui/*.js", "ui/kit/*", "ui/fonts/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
