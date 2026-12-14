@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
 import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
@@ -46,6 +47,47 @@ class SignCaseRequest(BaseModel):
 
 class ExportRequest(BaseModel):
     filename: str | None = None
+
+
+class GovernanceCohortQueryRequest(BaseModel):
+    user_id: str = "clinician-1"
+    role: str = "clinician"
+    org_id: str = "org-clinical"
+    group_by: list[str] = Field(default_factory=lambda: ["acuity_level"])
+    filters: dict[str, str] = Field(default_factory=dict)
+    requested_fields: list[str] = Field(default_factory=list)
+    requested_epistemic_label: str | None = None
+    allow_cross_org: bool = False
+
+
+class GovernanceSignatureItem(BaseModel):
+    signer_id: str
+    signer_role: str
+    org_id: str = "org-clinical"
+    approve: bool = True
+    meaning: str
+
+
+class GovernanceQuorumExportRequest(BaseModel):
+    case_id: str = "CLIN-CASE-001"
+    org_id: str = "org-clinical"
+    proposer_id: str = "clinician-1"
+    proposer_role: str = "clinician"
+    proposed_disposition: str = "Escalate to attending clinician for review"
+    rationale: str = "21 CFR Part 11 clinician quorum verification before disposition release."
+    required_quorum: int = 2
+    required_roles: list[str] = Field(default_factory=lambda: ["clinician", "clinical_lead"])
+    signatures: list[GovernanceSignatureItem] = Field(default_factory=list)
+    execute: bool = True
+    rollback: bool = False
+    rollback_reason: str = "Post-release clinical audit rollback"
+    include_tee: bool = False
+
+
+class GovernanceComplianceCertifyRequest(BaseModel):
+    frameworks: list[str] | None = None
+    run_eval: bool = False
+    include_tee: bool = False
 
 
 _WORKBENCH_HTML = """<!DOCTYPE html>
@@ -692,6 +734,146 @@ def create_app(
             "signatures_valid": sigs_valid,
             "signature_errors": sig_errors,
         }
+
+    def _get_governance() -> Any:
+        gov = getattr(app.state, "semantic_governance", None)
+        if gov is None:
+            from clinical_audit.semantic_governance import ClinicalSemanticGovernance
+
+            repo_root = Path(__file__).resolve().parents[2]
+            gov = ClinicalSemanticGovernance(
+                repo_root=repo_root,
+                vault=vault,
+                queue=queue,
+                deidentifier=deidentifier,
+                signing_secret=resolved_secret,
+            )
+            app.state.semantic_governance = gov
+        return gov
+
+    @app.post("/v1/governance/cohort-query")
+    def governance_cohort_query(req: GovernanceCohortQueryRequest) -> dict[str, Any]:
+        gov = _get_governance()
+        decision = gov.query_cohort(
+            user_id=req.user_id,
+            role=req.role,
+            org_id=req.org_id,
+            group_by=req.group_by,
+            filters=req.filters,
+            requested_fields=req.requested_fields,
+            requested_epistemic_label=req.requested_epistemic_label,
+            allow_cross_org=req.allow_cross_org,
+        )
+        return asdict(decision)
+
+    @app.post("/v1/governance/quorum-export")
+    def governance_quorum_export(req: GovernanceQuorumExportRequest) -> dict[str, Any]:
+        gov = _get_governance()
+        decision = gov.query_cohort(
+            user_id=req.proposer_id,
+            role=req.proposer_role,
+            org_id=req.org_id,
+        )
+        if decision.status != "VERIFIED":
+            raise HTTPException(
+                status_code=409,
+                detail=decision.abstention_or_denial_reason or f"Cohort query status={decision.status}",
+            )
+
+        try:
+            contract = gov.draft_disposition_contract(
+                case_id=req.case_id,
+                read_receipt_hash=decision.receipt_hash,
+                proposed_disposition=req.proposed_disposition,
+                proposer_id=req.proposer_id,
+                proposer_role=req.proposer_role,
+                org_id=req.org_id,
+                required_quorum=req.required_quorum,
+                required_roles=tuple(req.required_roles),
+                rationale=req.rationale,
+            )
+            for sig in req.signatures:
+                contract = gov.sign_disposition_contract(
+                    contract.contract_id,
+                    signer_id=sig.signer_id,
+                    signer_role=sig.signer_role,
+                    org_id=sig.org_id,
+                    approve=sig.approve,
+                    meaning=sig.meaning,
+                )
+            if req.execute:
+                exec_actor = req.signatures[-1].signer_id if req.signatures else req.proposer_id
+                contract = gov.execute_disposition_contract(
+                    contract.contract_id,
+                    executed_by=exec_actor,
+                )
+                if req.rollback and contract.rollback_token:
+                    contract = gov.rollback_disposition_contract(
+                        contract.contract_id,
+                        rollback_token=contract.rollback_token,
+                        actor_id=req.proposer_id,
+                        actor_role="executive",
+                        reason=req.rollback_reason,
+                    )
+        except ValueError as exc:
+            msg = str(exc)
+            code = 422 if "at least 10" in msg else 400
+            raise HTTPException(status_code=code, detail=msg) from exc
+        except PermissionError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+        bundle = gov.export_provenance_bundle(include_tee=req.include_tee)
+        verified, verify_msg = gov.verify_provenance_bundle(bundle)
+        return {
+            "attestation": gov.verify_okf_attestation(),
+            "contract": contract.to_dict(),
+            "bundle": bundle,
+            "bundle_verified": verified,
+            "bundle_verification_message": verify_msg,
+        }
+
+    @app.post("/v1/governance/compliance/certify")
+    def governance_compliance_certify(
+        req: GovernanceComplianceCertifyRequest | None = None,
+    ) -> dict[str, Any]:
+        gov = _get_governance()
+        payload = req or GovernanceComplianceCertifyRequest()
+        try:
+            return gov.certify_clinical_compliance(
+                frameworks=payload.frameworks,
+                run_eval=payload.run_eval,
+                include_tee=payload.include_tee,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/v1/governance/compliance/verify-bundle")
+    def governance_compliance_verify_bundle(
+        payload: Any = Body(...),
+    ) -> dict[str, Any]:
+        if not isinstance(payload, dict):
+            raise HTTPException(status_code=400, detail="Request body must be a JSON object.")
+        if "bundle" in payload:
+            bundle = payload["bundle"]
+            if not isinstance(bundle, dict):
+                raise HTTPException(status_code=400, detail="Field 'bundle' must be a JSON object.")
+        else:
+            if not any(k in payload for k in ("schema", "bundle_id", "matrix")):
+                raise HTTPException(status_code=400, detail="Missing 'bundle' in request body.")
+            bundle = payload
+
+        gov = _get_governance()
+        try:
+            result = gov.cross_verify_compliance_bundle(bundle)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        if result.get("bundle_verification", {}).get("status") == "MALFORMED":
+            raise HTTPException(
+                status_code=400,
+                detail=result.get("reason") or "Malformed compliance bundle.",
+            )
+        return result
 
     return app
 
