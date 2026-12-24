@@ -60,7 +60,7 @@ uv run clinical-audit serve --host 127.0.0.1 --port 8000
   - Routine draft proposals, high-acuity chest pain & stroke mandatory abstention, narrative-vs-vitals contradiction detection, impossible BP detection, low-confidence abstention, and OOD abstention (`tests/test_triage.py`).
   - Clinician HITL lifecycle transitions, mandatory rationale enforcement, 21 CFR Part 11 electronic signature HMAC binding, SQLite `UPDATE`/`DELETE` immutability triggers, trigger-bypassed single-byte payload tampering, raw SQLite file single-byte flip detection, and offline 21 CFR Part 11 ZIP bundle tamper detection (`tests/test_hitl_and_vault.py`).
   - FastAPI `TestClient` end-to-end workflow, zero-CDN UI verification, and CLI `demo` / `verify-vault` / `verify-bundle` checks (`tests/test_api_and_cli.py`).
-  - Review UI at `/ui`: pages served without external assets, workbench page wired to the queue, sign and verify endpoints, and no patient-data patterns in the served pages (`tests/test_s2s_ui.py`).
+  - Review UI at `/ui`: pages served without external assets, workbench page wired to the queue, sign and verify endpoints, and no patient-data patterns in the served pages (`tests/test_guide_ui.py`).
 
 ### End-to-End Demo Receipt (`clinical-audit demo`)
 

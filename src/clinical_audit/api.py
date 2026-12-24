@@ -91,7 +91,7 @@ class GovernanceComplianceCertifyRequest(BaseModel):
     include_tee: bool = False
 
 
-_S2S_UI_DIR = Path(__file__).resolve().parent / "ui"
+_GUIDE_UI_DIR = Path(__file__).resolve().parent / "ui"
 
 
 _WORKBENCH_HTML = """<!DOCTYPE html>
@@ -627,10 +627,10 @@ def create_app(
     def workbench_ui() -> HTMLResponse:
         return HTMLResponse(content=_WORKBENCH_HTML)
 
-    # Sense-to-Silicon review UI: static pages whose workbench screen calls the
+    # drawing-set review UI: static pages whose workbench screen calls the
     # /v1/queue, /v1/queue/{case_id}/sign and /v1/audit/verify endpoints above.
-    if _S2S_UI_DIR.is_dir():
-        app.mount("/ui", StaticFiles(directory=_S2S_UI_DIR, html=True), name="s2s-ui")
+    if _GUIDE_UI_DIR.is_dir():
+        app.mount("/ui", StaticFiles(directory=_GUIDE_UI_DIR, html=True), name="guide-ui")
 
     @app.post("/v1/triage")
     def run_triage(req: TriageRequest) -> dict[str, Any]:

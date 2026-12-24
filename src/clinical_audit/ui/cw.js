@@ -1,5 +1,5 @@
 /* Clinical Audit Workbench prototype v1: behaviour. Pages declare <body data-page="...">.
-   Uses kit/s2s-kit.js (S2S) for the evidence swatches and the test dial. */
+   Uses kit/guide-kit.js (Guide) for the evidence swatches and the test dial. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -46,7 +46,7 @@
       var d = el.dataset, cells = [['DWG', d.tb], ['REV', d.rev || 'A'], ['SCALE', d.scale || 'NTS'], ['STATUS', d.status || 'PROTOTYPE']];
       el.innerHTML = '<dl class="tblock">' + cells.map(function (c) { return '<div><dt>' + c[0] + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl>';
     });
-    $$('[data-ev]').forEach(function (el) { el.innerHTML = S2S.svg('evidence', { kind: el.dataset.ev, label: false }); });
+    $$('[data-ev]').forEach(function (el) { el.innerHTML = Guide.svg('evidence', { kind: el.dataset.ev, label: false }); });
     taskBanner();
   }
 
@@ -291,7 +291,7 @@
   function deckPage() {
     var shell = $('.deck-shell'), frame = $('.frame'), stage = $('.stage'), slides = $$('.slide'), dots = $('.dots'), i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(2), 10) || 1) - 1));
     var m = $('#deckModel'); if (m) m.innerHTML = model({ mode: 'abstain' }).svg;
-    $$('[data-stb]').forEach(function (el) { el.innerHTML = S2S.svg('titleblock', { dwg: el.dataset.stb, rev: 'B', scale: 'NTS', status: 'PROTOTYPE', w: 560 }); });
+    $$('[data-stb]').forEach(function (el) { el.innerHTML = Guide.svg('titleblock', { dwg: el.dataset.stb, rev: 'B', scale: 'NTS', status: 'PROTOTYPE', w: 560 }); });
     var dtext = $('#dtext');
     dtext.innerHTML = slides.map(function (s, k) {
       var parts = $$('.eyebrow, h2, p.big, ul.big li, .stat, .cap', s).map(function (e) { return e.classList.contains('stat') ? e.textContent.replace(/\s+/g, ' ').trim() : e.textContent.trim(); });
@@ -338,7 +338,7 @@
   function testPage() {
     var res = store.get('results') || {}, n = 0;
     $$('[data-task]').forEach(function (row) { var k = row.dataset.task, s = $('.st', row); if (res[k] === 'pass') { n++; s.textContent = 'pass'; } else { s.textContent = '—'; } });
-    $('#tdial').innerHTML = S2S.svg('dial', { label: 'Tasks passed', value: n, flip: 4, min: 0, max: 5, unit: 'of 5', decimals: 0, flipLabel: 'bar', holds: 'BELOW BAR', flips: 'CLEARS BAR', focus: true });
+    $('#tdial').innerHTML = Guide.svg('dial', { label: 'Tasks passed', value: n, flip: 4, min: 0, max: 5, unit: 'of 5', decimals: 0, flipLabel: 'bar', holds: 'BELOW BAR', flips: 'CLEARS BAR', focus: true });
     $('#tnum').textContent = n + ' of 5';
     $('#treset').addEventListener('click', function () { store.set('results', {}); store.set('task', null); location.reload(); });
   }
